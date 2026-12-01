@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadacorporation | Rutas guiadas por todo Tenerife</title>
+<meta name="description" content="Rutas guiadas por todo Tenerife para todas las personas: accesibles, familiares y salidas educativas para colegios e institutos. Reserva por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f0; --ink:#1d2a24; --muted:#5d6b63; --green:#1f4d3a; --green2:#2f7a58;
+  --lava:#c2410c; --sand:#f0e6d3; --card:#ffffff; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lava);font-weight:600}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0 14px}
+.lead{color:var(--muted);max-width:620px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:10;background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:1.15rem;color:var(--green)}
+.logo span{color:var(--lava)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:.95rem;font-weight:500}
+nav ul a:hover{color:var(--lava)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;transition:.2s;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn-primary{background:var(--lava);color:#fff}
+.btn-primary:hover{background:#9a3412;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+.nav-cta{padding:9px 18px;font-size:.9rem}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#14352a 0%,#2f7a58 45%,#e8a05a 80%,#f3c98b 100%)}
+.hero svg{position:absolute;bottom:0;left:0;width:100%;height:60%}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:140px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:760px;font-weight:800}
+.hero p{font-size:1.15rem;max-width:520px;margin:18px 0 30px;opacity:.95}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px;font-size:.9rem;opacity:.95}
+.badges div::before{content:"✓ ";color:#ffd08a;font-weight:700}
+
+/* routes */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;margin-top:40px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.06);transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.thumb{height:150px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:2.2rem}
+.t1{background:linear-gradient(135deg,#3b2a2a,#d9532b)}
+.t2{background:linear-gradient(135deg,#1f4d3a,#6fb98f)}
+.t3{background:linear-gradient(135deg,#8a4b2a,#e8a05a)}
+.t4{background:linear-gradient(135deg,#1d4e6b,#6cc0d9)}
+.t5{background:linear-gradient(135deg,#4a5d23,#b7c86a)}
+.t6{background:linear-gradient(135deg,#1a1a3d,#5a4fcf)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.3rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{background:var(--sand);padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:500}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid #eee}
+.price strong{font-size:1.2rem;color:var(--green)}
+.price a{color:var(--lava);font-weight:600;font-size:.92rem}
+
+/* why */
+.why{background:var(--green);color:#fff}
+.why .lead{color:#cfe3d8}
+.why .eyebrow{color:#ffd08a}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:40px}
+.feat .ico{font-size:2rem;margin-bottom:8px}
+.feat h3{font-size:1.15rem;margin-bottom:6px}
+.feat p{color:#cfe3d8;font-size:.94rem}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:36px}
+.rev{background:var(--card);padding:24px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.stars{color:#e8a022;letter-spacing:2px}
+.rev p{margin:10px 0 14px;font-size:.96rem}
+.rev small{color:var(--muted)}
+
+/* faq */
+details{background:var(--card);border-radius:14px;padding:18px 22px;margin-top:12px;box-shadow:0 3px 14px rgba(0,0,0,.04)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--lava);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+
+/* contact */
+.contact{background:var(--sand)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{background:#fff;padding:28px;border-radius:var(--radius);box-shadow:0 8px 28px rgba(0,0,0,.08);display:grid;gap:14px}
+label{font-size:.85rem;font-weight:600}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d9d4c8;border-radius:10px;font:inherit;background:#fdfcf9;margin-top:5px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green2);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info p{margin:10px 0;color:var(--muted)}
+.info strong{color:var(--ink)}
+
+/* accesibilidad */
+.skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px;border-radius:4px}
+.btn:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #1d4ed8}
+
+/* inclusivo */
+.incl{background:#eef5f0}
+.pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:36px}
+.pill{background:#fff;border-radius:var(--radius);padding:24px;border-top:5px solid var(--green2);box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.pill .ico{font-size:1.8rem}
+.pill h3{font-size:1.1rem;margin:8px 0 6px}
+.pill p{color:var(--muted);font-size:.93rem}
+.note{margin-top:30px;background:#fff;border-left:5px solid var(--lava);padding:16px 20px;border-radius:10px;max-width:760px}
+
+/* colegios */
+.schools{background:#fff}
+.sgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;margin-top:30px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.topic{background:var(--sand);border-radius:14px;padding:16px}
+.topic h3{font-size:1rem;margin-bottom:4px}
+.topic p{font-size:.88rem;color:var(--muted)}
+.sbox{background:var(--green);color:#fff;border-radius:var(--radius);padding:26px}
+.sbox h3{font-size:1.3rem;margin-bottom:12px}
+.sbox ul{list-style:none;display:grid;gap:9px;margin-bottom:20px;font-size:.95rem}
+.sbox li::before{content:"✓ ";color:#ffd08a;font-weight:700}
+.sbox .big{font-family:Fraunces,serif;font-size:1.9rem;font-weight:800;margin-bottom:14px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr}}
+
+footer{background:#13221b;color:#aebcb4;padding:32px 0;text-align:center;font-size:.9rem}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+@media(max-width:760px){
+  nav ul{display:none}
+  .cgrid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a href="#inicio" class="logo">Tada<span>corporation</span></a>
+      <ul>
+        <li><a href="#rutas">Rutas</a></li>
+        <li><a href="#inclusivo">Para todos</a></li>
+        <li><a href="#colegios">Colegios</a></li>
+        <li><a href="#por-que">Por qué nosotros</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#reservas" class="btn btn-primary nav-cta">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio">
+  <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,400 L0,260 L180,190 L320,250 L520,120 L640,40 L760,130 L900,210 L1080,150 L1240,230 L1440,170 L1440,400Z" fill="#1d3b2e" opacity=".55"/>
+    <path d="M0,400 L0,320 L220,260 L420,310 L640,230 L860,300 L1060,250 L1260,310 L1440,270 L1440,400Z" fill="#14281f"/>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow" style="color:#ffd08a">Senderismo con guía local · Tenerife</p>
+    <h1>Descubre la isla que los mapas no te cuentan</h1>
+    <p>Del Teide al amanecer a los bosques de niebla de Anaga. Grupos reducidos, ritmo cómodo y un guía que conoce cada rincón.</p>
+    <div class="actions">
+      <a href="#rutas" class="btn btn-primary">Ver rutas</a>
+      <a href="#reservas" class="btn btn-ghost">Pedir presupuesto</a>
+    </div>
+    <div class="badges">
+      <div>Máx. 10 personas</div>
+      <div>Guía certificado</div>
+      <div>Seguro incluido</div>
+      <div>Rutas accesibles</div>
+      <div>Colegios e institutos</div>
+    </div>
+  </div>
+</section>
+
+<section id="rutas">
+  <div class="wrap">
+    <p class="eyebrow">Nuestras rutas</p>
+    <h2>Elige tu aventura</h2>
+    <p class="lead">Desde paseos suaves hasta ascensos exigentes. Todas incluyen guía, seguro y fotos del grupo.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="thumb t1">🌋</div>
+        <div class="body">
+          <h3>Teide al amanecer</h3>
+          <p>Sube al techo de España y vive la salida del sol sobre un mar de nubes.</p>
+          <div class="meta"><span class="chip">8 h</span><span class="chip">Difícil</span><span class="chip">Recogida incl.</span></div>
+          <div class="price"><strong>desde 85 €</strong><a href="#reservas" data-ruta="Teide al amanecer">Reservar →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb t2">🌳</div>
+        <div class="body">
+          <h3>Bosques de Anaga</h3>
+          <p>Laurisilva milenaria, sendas entre niebla y pueblos escondidos. Patrimonio de la UNESCO.</p>
+          <div class="meta"><span class="chip">5 h</span><span class="chip">Media</span><span class="chip">Fotografía</span></div>
+          <div class="price"><strong>desde 55 €</strong><a href="#reservas" data-ruta="Bosques de Anaga">Reservar →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb t3">⛰️</div>
+        <div class="body">
+          <h3>Barranco de Masca</h3>
+          <p>Un cañón espectacular entre paredes de roca hasta el mar. Una joya del noroeste.</p>
+          <div class="meta"><span class="chip">6 h</span><span class="chip">Media-alta</span><span class="chip">Baño final</span></div>
+          <div class="price"><strong>desde 60 €</strong><a href="#reservas" data-ruta="Barranco de Masca">Reservar →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb t4">🌊</div>
+        <div class="body">
+          <h3>Acantilados y costa</h3>
+          <p>Paseo por la costa oeste con vistas a La Gomera y atardecer sobre el Atlántico.</p>
+          <div class="meta"><span class="chip">3 h</span><span class="chip">Fácil</span><span class="chip">Familias</span></div>
+          <div class="price"><strong>desde 35 €</strong><a href="#reservas" data-ruta="Acantilados y costa">Reservar →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb t5">🍇</div>
+        <div class="body">
+          <h3>Teno rural y viñedos</h3>
+          <p>Caseríos, terrazas de cultivo y cata de vinos locales al final del camino.</p>
+          <div class="meta"><span class="chip">4 h</span><span class="chip">Fácil-media</span><span class="chip">Cata incl.</span></div>
+          <div class="price"><strong>desde 50 €</strong><a href="#reservas" data-ruta="Teno rural y viñedos">Reservar →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb t6">✨</div>
+        <div class="body">
+          <h3>Noche de estrellas</h3>
+          <p>Observación astronómica en uno de los mejores cielos del mundo, con telescopio.</p>
+          <div class="meta"><span class="chip">3 h</span><span class="chip">Fácil</span><span class="chip">Nocturna</span></div>
+          <div class="price"><strong>desde 45 €</strong><a href="#reservas" data-ruta="Noche de estrellas">Reservar →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="incl" id="inclusivo">
+  <div class="wrap">
+    <p class="eyebrow">Turismo inclusivo</p>
+    <h2>Una isla para todas las personas</h2>
+    <p class="lead">Aquí caminas sin importar tu edad, tu capacidad, tu origen, tu género o a quién quieras. Adaptamos la ruta a ti, no al revés.</p>
+    <div class="pills">
+      <div class="pill"><div class="ico" aria-hidden="true">♿</div><h3>Movilidad reducida</h3><p>Tramos accesibles, ritmo adaptado y pausas. Consúltanos por equipamiento como sillas de senderismo adaptadas.</p></div>
+      <div class="pill"><div class="ico" aria-hidden="true">👁️</div><h3>Discapacidad visual</h3><p>Descripciones detalladas del entorno, guía de apoyo y experiencias sensoriales: olores, sonidos y texturas.</p></div>
+      <div class="pill"><div class="ico" aria-hidden="true">👂</div><h3>Discapacidad auditiva</h3><p>Información por escrito y apoyo visual. Avísanos si vienes con intérprete o necesitas ayuda para comunicarnos.</p></div>
+      <div class="pill"><div class="ico" aria-hidden="true">🧩</div><h3>Neurodiversidad</h3><p>Grupos pequeños, explicación previa de la ruta, entornos tranquilos y tiempo sin prisas (TEA, TDAH y más).</p></div>
+      <div class="pill"><div class="ico" aria-hidden="true">👨‍👩‍👧</div><h3>Familias y mayores</h3><p>Rutas suaves para peques y personas mayores, con descansos y ritmo cómodo.</p></div>
+      <div class="pill"><div class="ico" aria-hidden="true">🏳️‍🌈</div><h3>Espacio seguro</h3><p>Un ambiente respetuoso para todas las personas, vengas solo, en pareja, en familia o con amistades.</p></div>
+    </div>
+    <p class="note"><strong>Cada grupo es distinto.</strong> Cuéntanos tus necesidades al reservar y diseñamos la ruta contigo. <a href="#reservas" style="color:var(--lava);font-weight:600;text-decoration:underline">Escríbenos →</a></p>
+  </div>
+</section>
+
+<section class="schools" id="colegios">
+  <div class="wrap">
+    <p class="eyebrow">Colegios e institutos</p>
+    <h2>El aula más grande está en la isla</h2>
+    <p class="lead">Salidas educativas para Primaria, ESO, Bachillerato y FP, con contenidos conectados al currículo y adaptadas a alumnado con necesidades educativas especiales.</p>
+    <div class="sgrid">
+      <div>
+        <div class="topics">
+          <div class="topic"><h3>🌋 Geología y volcanes</h3><p>Del Teide a las coladas de lava: cómo se formó Tenerife.</p></div>
+          <div class="topic"><h3>🌳 Biodiversidad</h3><p>Laurisilva de Anaga, endemismos y ecosistemas.</p></div>
+          <div class="topic"><h3>✨ Astronomía</h3><p>Observación del cielo nocturno con telescopio.</p></div>
+          <div class="topic"><h3>🏘️ Patrimonio y cultura</h3><p>Vida rural, agricultura y tradiciones canarias.</p></div>
+          <div class="topic"><h3>♻️ Educación ambiental</h3><p>Cambio climático y cuidado de espacios protegidos.</p></div>
+          <div class="topic"><h3>🤝 Convivencia</h3><p>Dinámicas de cooperación y trabajo en equipo.</p></div>
+        </div>
+        <div class="levels"><span class="chip">Primaria</span><span class="chip">ESO</span><span class="chip">Bachillerato</span><span class="chip">FP</span><span class="chip">Educación especial</span></div>
+      </div>
+      <div class="sbox">
+        <h3>Todo pensado para tu centro</h3>
+        <div class="big">desde 12 € / alumno/a</div>
+        <ul>
+          <li>Grupos de hasta 30 personas</li>
+          <li>Un guía por cada 15 estudiantes</li>
+          <li>Profesorado acompañante gratis</li>
+          <li>Dossier didáctico para trabajar en clase</li>
+          <li>Seguro de accidentes y de responsabilidad civil</li>
+          <li>Transporte opcional por todo Tenerife</li>
+          <li>Presupuesto a medida, sin compromiso</li>
+        </ul>
+        <a href="#reservas" class="btn btn-primary" data-grupo="Colegio / instituto">Pedir presupuesto para mi centro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="por-que">
+  <div class="wrap">
+    <p class="eyebrow">Por qué elegirnos</p>
+    <h2>Caminar con quien vive aquí</h2>
+    <p class="lead">No somos una excursión masificada. Somos guías locales que cuidan el ritmo, la seguridad y la experiencia.</p>
+    <div class="features">
+      <div class="feat"><div class="ico">👥</div><h3>Grupos reducidos</h3><p>Máximo 10 personas para una experiencia cercana y sin prisas.</p></div>
+      <div class="feat"><div class="ico">🧭</div><h3>Guías locales</h3><p>Titulados, con primeros auxilios y años recorriendo la isla.</p></div>
+      <div class="feat"><div class="ico">🛡️</div><h3>Seguridad primero</h3><p>Seguro de accidentes, botiquín y revisión del tiempo en cada salida.</p></div>
+      <div class="feat"><div class="ico">🌱</div><h3>Turismo responsable</h3><p>Respetamos los espacios protegidos y apoyamos productores locales.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones">
+  <div class="wrap">
+    <p class="eyebrow">Opiniones</p>
+    <h2>Lo que dicen los caminantes</h2>
+    <p class="lead">Ejemplos de texto: sustitúyelos por reseñas reales de tus clientes.</p>
+    <div class="reviews">
+      <div class="rev"><div class="stars">★★★★★</div><p>“El amanecer en el Teide fue inolvidable. El guía nos explicó la geología y cuidó de todos.”</p><small>— Nombre del cliente, país</small></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>“Anaga es mágico. Nunca habríamos encontrado esos senderos por nuestra cuenta.”</p><small>— Nombre del cliente, país</small></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>“Fuimos en familia con niños y el ritmo fue perfecto. Repetiremos.”</p><small>— Nombre del cliente, país</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:780px">
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2>Antes de reservar</h2>
+    <details><summary>¿Qué nivel físico necesito?</summary><p>Cada ruta indica su dificultad. Si dudas, escríbenos y te recomendamos la más adecuada.</p></details>
+    <details><summary>¿Qué debo llevar?</summary><p>Calzado de montaña, agua, protección solar y ropa por capas. Te enviamos una lista detallada al reservar.</p></details>
+    <details><summary>¿Y si hace mal tiempo?</summary><p>Si la ruta no es segura, la reprogramamos o te devolvemos el importe completo.</p></details>
+    <details><summary>¿Recogen en el hotel?</summary><p>Sí, recogemos en todo Tenerife: sur, norte, este y oeste. Indícanos tu alojamiento al reservar.</p></details>
+    <details><summary>¿En qué idiomas se hacen las rutas?</summary><p>Español e inglés. Otros idiomas bajo petición.</p></details>
+    <details><summary>¿Hay rutas accesibles para personas con discapacidad?</summary><p>Sí. Adaptamos rutas y ritmo según las necesidades de cada persona. Indícalo en el formulario y te proponemos la mejor opción.</p></details>
+    <details><summary>¿Podemos ir con el colegio o instituto?</summary><p>Claro. Preparamos salidas educativas para cualquier etapa, con dossier didáctico y presupuesto a medida. Los grupos pueden ser de hasta 30 personas, y el profesorado acompañante entra gratis.</p></details>
+    <details><summary>¿Aceptan grupos con alumnado con necesidades especiales?</summary><p>Sí. Diseñamos la ruta junto al profesorado para que todo el alumnado participe con comodidad.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="reservas">
+  <div class="wrap cgrid">
+    <div class="info">
+      <p class="eyebrow">Reservas</p>
+      <h2>Cuéntanos qué quieres vivir</h2>
+      <p>Rellena el formulario y te respondemos por WhatsApp en pocas horas.</p>
+      <p><strong>WhatsApp:</strong> +34 645 300 076</p>
+      <p><strong>Email:</strong> eduardosantru@gmail.com</p>
+      <p><strong>Zona:</strong> Todo Tenerife (norte, sur, este y oeste)</p>
+    </div>
+    <form id="form">
+      <label>Nombre<input name="nombre" required placeholder="Tu nombre"></label>
+      <label>Tipo de grupo
+        <select name="grupo" id="grupo">
+          <option>Particular / familia</option>
+          <option>Grupo de amistades</option>
+          <option>Colegio / instituto</option>
+          <option>Asociación o grupo con necesidades especiales</option>
+        </select>
+      </label>
+      <label>Ruta
+        <select name="ruta" id="ruta">
+          <option>Teide al amanecer</option>
+          <option>Bosques de Anaga</option>
+          <option>Barranco de Masca</option>
+          <option>Acantilados y costa</option>
+          <option>Teno rural y viñedos</option>
+          <option>Noche de estrellas</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Fecha<input type="date" name="fecha" required></label>
+        <label>Personas<input type="number" name="personas" min="1" max="30" value="2" required></label>
+      </div>
+      <label>Necesidades de accesibilidad (opcional)<input name="accesibilidad" placeholder="Ej: silla de ruedas, TEA, intérprete de lengua de signos…"></label>
+      <label>Mensaje (opcional)<textarea name="mensaje" rows="3" placeholder="Nivel, niños, alergias…"></textarea></label>
+      <button class="btn btn-primary" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Tadacorporation · Rutas guiadas por todo Tenerife</div>
+</footer>
+
+<a class="wa" href="https://wa.me/34645300076" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
+
+<script>
+  // CAMBIA ESTE NÚMERO (formato internacional, sin + ni espacios)
+  const WHATSAPP = "34645300076";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  document.querySelectorAll("[data-grupo]").forEach(a => {
+    a.addEventListener("click", () => {
+      document.getElementById("grupo").value = a.dataset.grupo;
+    });
+  });
+
+  document.querySelectorAll("[data-ruta]").forEach(a => {
+    a.addEventListener("click", () => {
+      document.getElementById("ruta").value = a.dataset.ruta;
+    });
+  });
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const msg = `Hola, soy ${d.nombre}. Quiero reservar "${d.ruta}" el ${d.fecha} para ${d.personas} persona(s).` +
+                (d.grupo ? ` Tipo de grupo: ${d.grupo}.` : "") +
+                (d.accesibilidad ? ` Necesidades de accesibilidad: ${d.accesibilidad}.` : "") +
+                (d.mensaje ? ` Nota: ${d.mensaje}` : "");
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  });
+</script>
+</body>
+</html>
